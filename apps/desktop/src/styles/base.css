@@ -206,9 +206,13 @@ html {
   --ds-bg-sidebar: color-mix(in srgb, #181818 var(--ds-backdrop-panel-alpha, 72%), transparent);
   --ds-bg-composer: color-mix(in srgb, #181818 var(--ds-backdrop-panel-alpha, 72%), transparent);
   --ds-bg-elevated-primary: color-mix(in srgb, #181818 var(--ds-backdrop-panel-alpha, 72%), transparent);
+  /* 交接单追加（2026-11-28）：漏网实色 token + 拆侧栏叠层 */
+  --ds-bg-elevated: color-mix(in srgb, var(--gray-800) var(--ds-backdrop-panel-alpha, 72%), transparent);
+  --ds-raised: color-mix(in srgb, var(--gray-750) var(--ds-backdrop-panel-alpha, 72%), transparent);
+  --ds-sidebar-glass-tint: transparent;
 }
 
-.app-shell.has-custom-backdrop[data-theme="light"] {
+:root[data-theme="light"] .app-shell.has-custom-backdrop {
   --ds-bg-primary: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
   --ds-bg-secondary: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
   --ds-bg-tertiary: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
@@ -218,6 +222,13 @@ html {
   --ds-bg-sidebar: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
   --ds-bg-composer: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
   --ds-bg-elevated-primary: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
+  /* 交接单追加（2026-11-28）：漏网实色 token + 浅色字段底改 wash + 拆叠层 */
+  --ds-bg-elevated: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
+  --ds-raised: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
+  --ds-bg-dock-raised: color-mix(in srgb, #ffffff var(--ds-backdrop-panel-alpha, 72%), transparent);
+  --ds-field-inset-bg: color-mix(in oklab, var(--ds-text-primary) 5%, transparent);
+  --ds-field-inset-focus-bg: color-mix(in oklab, var(--ds-text-primary) 7%, transparent);
+  --ds-sidebar-glass-tint: transparent;
 }
 
 .app-shell-boot {

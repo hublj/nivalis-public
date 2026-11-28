@@ -51,6 +51,12 @@
 配套的「背景遮罩」滑杆：有背景图时主面板转半透明，浓度 30%–100% 可调，
 拖的时候实时跟手。没有背景图时观感与原来完全一致。
 
+**2026-11-28 修正（雪儿·交接单）**：浅色覆盖的选择器原写在 `.app-shell` 上，
+但 `data-theme` 只挂在 `:root`，导致浅色块永不匹配、遮罩越高越看不见；
+已改为 `:root[data-theme="light"] .app-shell.has-custom-backdrop`，
+并补齐漏网实色 token（elevated / raised / dock-raised / 浅色字段底）、拆侧栏叠层。
+等效插件版：`D:\雪儿办公\nivalis-backdrop-glass`；交接单：`D:\雪儿办公\Nivalis透明修复-源码改动交接单.md`。
+
 ---
 
 ## 二、魂与身份（这是项目的根）
