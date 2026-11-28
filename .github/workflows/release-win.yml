@@ -1,0 +1,76 @@
+# Windows release pipeline for the public source mirror.
+#
+# Trigger: push a tag `vX.Y.Z` (must match apps/desktop/package.json), or run it
+# by hand from the Actions tab. Produces the NSIS installer and the portable
+# build, publishes them to the GitHub Release, and always keeps them as a
+# workflow artifact so a manual run can be inspected.
+#
+# Notes:
+# * `.cargo/config.toml` pins the gnu target linker to the owner's local
+#   `D:/msys64/mingw64/bin/gcc.exe`, which does not exist on a runner. The
+#   environment variable below overrides it with the runner's MSYS2 gcc.
+# * Only Windows is built here. The macOS lane of the upstream pipeline needs a
+#   Developer ID certificate and notarization credentials this project does not
+#   have.
+
+name: Release (Windows)
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-win-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: C:\msys64\mingw64\bin\gcc.exe
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.8.1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: false
+          install: mingw-w64-x86_64-gcc
+          path-type: inherit
+
+      - name: Rust gnu toolchain
+        run: |
+          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
+          rustup default stable-x86_64-pc-windows-gnu
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build host core and installers
+        run: node scripts/build-desktop-release.mjs win
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-installers
+          path: apps/desktop/release/*.exe
+          if-no-files-found: error
+
+      - name: Publish to the GitHub Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: apps/desktop/release/*.exe
+          fail_on_unmatched_files: true

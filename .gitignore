@@ -79,5 +79,3 @@ apps/desktop/.test-tmp/
 交接卡.md
 .git-old/
 
-# GitHub Actions 配置（引用上游密钥，本仓库不需要）
-.github/workflows/
