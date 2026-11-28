@@ -50,16 +50,20 @@ jobs:
           install: mingw-w64-x86_64-gcc
           path-type: inherit
 
+      # The gnu target needs a linker. .cargo/config.toml names the
+      # maintainer's local D:/msys64 path, which no runner has. Resolve the
+      # runner's own gcc and export it as a native Windows path.
       - name: Point cargo at the runner MSYS2 linker
-        shell: bash
+        shell: pwsh
         run: |
-          GCC="$(command -v gcc || true)"
-          if [ -z "$GCC" ]; then
-            GCC="$(find "${{ steps.msys2.outputs.msys2-location }}" -name gcc.exe -path '*mingw64*' | head -1)"
-          fi
-          echo "Using linker: $GCC"
-          "$GCC" --version | head -1
-          echo "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=$GCC" >> "$GITHUB_ENV"
+          $root = "${{ steps.msys2.outputs.msys2-location }}"
+          $gcc = Get-ChildItem -Path $root -Filter gcc.exe -Recurse -ErrorAction SilentlyContinue |
+            Where-Object { $_.FullName -match 'mingw64' } |
+            Select-Object -First 1 -ExpandProperty FullName
+          if (-not $gcc) { throw "no gcc under $root" }
+          Write-Host "Using linker: $gcc"
+          & $gcc --version | Select-Object -First 1
+          "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=$gcc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
 
       - name: Rust gnu toolchain
         run: |
