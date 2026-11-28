@@ -5,13 +5,11 @@
 # build, publishes them to the GitHub Release, and always keeps them as a
 # workflow artifact so a manual run can be inspected.
 #
-# Notes:
-# * `.cargo/config.toml` pins the gnu target linker to the maintainer's local
-#   `D:/msys64/mingw64/bin/gcc.exe`, which a runner does not have. The step
-#   below resolves the runner's own gcc and exports it to every later step.
-# * Only Windows is built here. The macOS lane of the upstream pipeline needs a
-#   Developer ID certificate and notarization credentials this project does not
-#   have.
+# The Rust target is the runner's default MSVC toolchain. The gnu lane needs a
+# working MSYS2 `ld`, which the hosted runner does not provide reliably (the
+# first link fails with `ld returned 53`), and .cargo/config.toml already sets
+# crt-static for msvc. Only Windows is built: the macOS lane needs a Developer
+# ID certificate and notarization credentials this project does not have.
 
 name: Release (Windows)
 
@@ -42,33 +40,12 @@ jobs:
           node-version: 22
           cache: pnpm
 
-      - uses: msys2/setup-msys2@v2
-        id: msys2
-        with:
-          msystem: MINGW64
-          update: false
-          install: mingw-w64-x86_64-gcc
-          path-type: inherit
+      # Puts cl.exe / link.exe on PATH for the Rust msvc target and for the
+      # C code rusqlite and ring compile.
+      - uses: ilammy/msvc-dev-cmd@v1
 
-      # The gnu target needs a linker. .cargo/config.toml names the
-      # maintainer's local D:/msys64 path, which no runner has. Resolve the
-      # runner's own gcc and export it as a native Windows path.
-      - name: Point cargo at the runner MSYS2 linker
-        shell: pwsh
-        run: |
-          $root = "${{ steps.msys2.outputs.msys2-location }}"
-          $gcc = Get-ChildItem -Path $root -Filter gcc.exe -Recurse -ErrorAction SilentlyContinue |
-            Where-Object { $_.FullName -match 'mingw64' } |
-            Select-Object -First 1 -ExpandProperty FullName
-          if (-not $gcc) { throw "no gcc under $root" }
-          Write-Host "Using linker: $gcc"
-          & $gcc --version | Select-Object -First 1
-          "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=$gcc" | Out-File -FilePath $env:GITHUB_ENV -Append -Encoding utf8
-
-      - name: Rust gnu toolchain
-        run: |
-          rustup toolchain install stable-x86_64-pc-windows-gnu --profile minimal
-          rustup default stable-x86_64-pc-windows-gnu
+      - name: Rust toolchain
+        run: rustup show active-toolchain
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
