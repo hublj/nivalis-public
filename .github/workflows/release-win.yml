@@ -6,9 +6,9 @@
 # workflow artifact so a manual run can be inspected.
 #
 # Notes:
-# * `.cargo/config.toml` pins the gnu target linker to the owner's local
-#   `D:/msys64/mingw64/bin/gcc.exe`, which does not exist on a runner. The
-#   environment variable below overrides it with the runner's MSYS2 gcc.
+# * `.cargo/config.toml` pins the gnu target linker to the maintainer's local
+#   `D:/msys64/mingw64/bin/gcc.exe`, which a runner does not have. The step
+#   below resolves the runner's own gcc and exports it to every later step.
 # * Only Windows is built here. The macOS lane of the upstream pipeline needs a
 #   Developer ID certificate and notarization credentials this project does not
 #   have.
@@ -30,8 +30,6 @@ concurrency:
 jobs:
   windows:
     runs-on: windows-latest
-    env:
-      CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER: C:\msys64\mingw64\bin\gcc.exe
     steps:
       - uses: actions/checkout@v4
 
@@ -45,11 +43,23 @@ jobs:
           cache: pnpm
 
       - uses: msys2/setup-msys2@v2
+        id: msys2
         with:
           msystem: MINGW64
           update: false
           install: mingw-w64-x86_64-gcc
           path-type: inherit
+
+      - name: Point cargo at the runner MSYS2 linker
+        shell: bash
+        run: |
+          GCC="$(command -v gcc || true)"
+          if [ -z "$GCC" ]; then
+            GCC="$(find "${{ steps.msys2.outputs.msys2-location }}" -name gcc.exe -path '*mingw64*' | head -1)"
+          fi
+          echo "Using linker: $GCC"
+          "$GCC" --version | head -1
+          echo "CARGO_TARGET_X86_64_PC_WINDOWS_GNU_LINKER=$GCC" >> "$GITHUB_ENV"
 
       - name: Rust gnu toolchain
         run: |
