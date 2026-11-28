@@ -1,0 +1,83 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build
+dist/
+out/
+build/
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+!apps/desktop/build/
+apps/desktop/build/icon.iconset/
+target/
+*.tsbuildinfo
+apps/desktop/out/
+apps/desktop/dist-electron/
+apps/desktop/release/
+apps/desktop/release-new/
+packages/*/dist/
+packages/*/dist-bundle/
+apps/*/dist-bundle/
+# bundle.mjs 每次打包留的回滚副本，别进版本库
+packages/*/.dist-bundle-backup-*/
+docs/.vitepress/.temp/
+
+# Local design-source exports
+*.tgz
+
+# Env / secrets
+.env
+.env.*
+!.env.example
+*.local
+*.p12
+*.cer
+*.p8
+*.mobileprovision
+*.pem
+*.key
+!scripts/e2e/fixtures/certificates/localhost-cert.pem
+!scripts/e2e/fixtures/certificates/localhost-key.pem
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.log
+coverage/
+.cache/
+.turbo/
+
+# Local runtime data
+.pi-desktop/
+.pi-desktop-test/
+.pi/
+.cc-connect/
+
+.playwright-mcp/
+.claude/
+.workbuddy
+electron.vite.config.*.mjs
+
+.playwright-cli
+worktrees
+# 打包输出
+dist-output/
+.artifacts/
+
+# 测试留下的临时目录（跑测试时建在项目里，中途被杀会残留）
+# 统一收在 apps/desktop/.test-tmp/ 下，一条规则覆盖全部
+apps/desktop/.test-tmp/
+
+# 本机项目管理工具（写死本机路径，不随源码分发）
+地基锁.py
+地基基线.json
+开工.bat
+读更新日志.py
+交接卡.md
+.git-old/
+
+# GitHub Actions 配置（引用上游密钥，本仓库不需要）
+.github/workflows/

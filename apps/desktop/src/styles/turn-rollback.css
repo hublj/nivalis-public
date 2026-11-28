@@ -1,0 +1,107 @@
+/*
+ * The composer-docked rollback entry for the most recent turn. It reuses the
+ * same composer plate as the plan approval and mode run bars, so light and dark
+ * themes come from the token layer.
+ */
+
+.turn-rollback {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.turn-rollback-toggle {
+  align-self: flex-end;
+  gap: 6px;
+  color: var(--ds-text-muted);
+}
+
+.turn-rollback-toggle:hover {
+  color: var(--ds-text-primary);
+}
+
+.turn-rollback-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--ds-bg-composer);
+  box-shadow: var(--ds-shadow-composer);
+  color: var(--ds-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-compact);
+}
+
+.turn-rollback-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.turn-rollback-head strong {
+  color: var(--ds-text-primary);
+  font-weight: var(--font-weight-strong);
+}
+
+.turn-rollback-files {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.turn-rollback-files ul {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.turn-rollback-files li {
+  overflow: hidden;
+  color: var(--ds-text-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs-plus);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.turn-rollback-empty {
+  color: var(--ds-text-muted);
+}
+
+/* Backup policy: a project-scoped switch and the retained-turn picker. */
+.turn-rollback-backups {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.turn-rollback-backup-row {
+  display: flex;
+  flex: 1 1 160px;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.turn-rollback-scope {
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.turn-rollback-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}

@@ -1,0 +1,6 @@
+{
+  "name": "xueer-window-surface-fixture",
+  "private": true,
+  "type": "module",
+  "main": "main.mjs"
+}
