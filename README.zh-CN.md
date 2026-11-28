@@ -16,7 +16,7 @@
 
 <br />
 
-**[下载](https://github.com/hublj/nivalis/releases)** ·
+**[下载](https://github.com/hublj/nivalis-public/releases)** ·
 [插件开发](docs/plugin-development.md) ·
 [界面预览](docs/guide/screenshots.md) ·
 [English](README.md)
@@ -38,7 +38,7 @@
 > 上游采用 **LGPL-3.0** 协议，本项目完整保留原版权声明（见 [`LICENSE`](LICENSE)）。
 > 本分支改了什么，列在 [`NOTICE.md`](NOTICE.md) 与 [`OUR-CHANGES.md`](OUR-CHANGES.md)——这既是协议要求，也是这个项目记住自己的方式。
 >
-> 修改起始于 2026-11-22 · 完整源码：https://github.com/hublj/nivalis
+> 修改起始于 2026-11-22 · 完整源码：https://github.com/hublj/nivalis-public
 
 ---
 
@@ -565,7 +565,7 @@ Agent / Plan / Goal
 
 <div align="center">
 
-### [下载 Nivalis →](https://github.com/hublj/nivalis/releases)
+### [下载 Nivalis →](https://github.com/hublj/nivalis-public/releases)
 
 **macOS · Windows · Linux**
 
@@ -656,8 +656,8 @@ Nivalis 也可以作为开发者构建 Agent 产品的宿主平台。
 #### Start
 
 ```bash
-git clone https://github.com/hublj/nivalis.git
-cd nivalis
+git clone https://github.com/hublj/nivalis-public.git
+cd nivalis-public
 
 pnpm install
 
@@ -700,8 +700,6 @@ pnpm test
 
 让 Core 保持克制，让生态持续生长。
 
-**[提交 Issue](https://github.com/hublj/nivalis/issues/new/choose)** ·
-[查看 Issues](https://github.com/hublj/nivalis/issues) ·
 [开发插件](docs/plugin-development.md)
 ## Model Acknowledgements
 
@@ -735,7 +733,7 @@ Nivalis 使用 **GNU Lesser General Public License v3.0**。
 
 <br />
 
-**[下载](https://github.com/hublj/nivalis/releases)** ·
+**[下载](https://github.com/hublj/nivalis-public/releases)** ·
 [Build a Plugin](docs/plugin-development.md)
 
 <br /><br />
