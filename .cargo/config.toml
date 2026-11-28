@@ -1,0 +1,9 @@
+# ── MSVC 静态链接（Windows 安装包不需 VC++ Redistributable） ────────────
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
+
+# ── GNU toolchain ───────────────────────────────────────────────────────
+# 这里故意不写死 linker。以前写的是 D:/msys64/mingw64/bin/gcc.exe，只在
+# 一台机器上成立：换电脑、重装系统、GitHub Actions 全都直接编译失败。
+# 现在由 scripts/build-desktop-release.mjs 在编译前把 MSYS2 的 bin 目录
+# 加进 PATH，cargo 的 gnu 目标自己从 PATH 里找 gcc。

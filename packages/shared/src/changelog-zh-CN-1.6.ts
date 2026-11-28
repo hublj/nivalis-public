@@ -7,6 +7,14 @@ import type { ChangelogEntry } from "./changelog.js";
  */
 export const zhCNEntries: ChangelogEntry[] = [
   {
+    version: "1.6.5",
+    date: "2026-11-28",
+    highlights: [
+      "【修·换台电脑就编不出来】Rust 的链接器以前写死在仓库里，指向某台机器上的 D:/msys64/mingw64/bin/gcc.exe。换电脑、重装系统、云端构建一律直接失败——这次在云端连撞三轮。现在仓库里不再记死路径，由编译脚本先把 gcc 所在目录加进 PATH，让编译器自己去找。",
+      "【新·一条命令改齐所有版本号】发版要改的版本号散在 17 个地方（各个包的 package.json、Cargo.toml、Cargo.lock、共享的 APP_VERSION），以前靠手改，漏一个打包脚本就拒绝出包。现在 node scripts/bump-version.mjs 1.6.5 一条命令全改齐，改完还会自己核对一遍是否一致。",
+    ],
+  },
+  {
     version: "1.6.4",
     date: "2026-11-28",
     highlights: [

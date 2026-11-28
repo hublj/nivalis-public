@@ -2,7 +2,7 @@ export const PROTOCOL_VERSION = 11 as const;
 export const SCHEMA_VERSION = 16 as const;
 export const APP_ID = "com.xueer.pai";
 export const APP_NAME = "雪儿";
-export const APP_VERSION = "1.6.4";
+export const APP_VERSION = "1.6.5";
 
 export const APP_MENU_COMMANDS = [
   "newTask",

@@ -1,6 +1,6 @@
 {
   "name": "@xueer/i18n",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "private": true,
   "type": "module",
   "main": "./dist/index.js",

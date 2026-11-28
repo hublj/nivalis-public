@@ -1,6 +1,6 @@
 {
   "name": "@xueer/host-runtime",
-  "version": "1.6.4",
+  "version": "1.6.5",
   "private": true,
   "type": "module",
   "main": "./dist/index.js",
