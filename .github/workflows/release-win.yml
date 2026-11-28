@@ -55,6 +55,12 @@ jobs:
       - name: Compile the shared package
         run: pnpm --filter @xueer/shared build
 
+      # pnpm skips the Electron download script, so electron-builder would
+      # look for node_modules/electron/dist and find nothing.
+      - name: Install the Electron binary
+        working-directory: apps/desktop
+        run: node node_modules/electron/install.js
+
       - name: Build host core and installers
         run: node scripts/build-desktop-release.mjs win
 
