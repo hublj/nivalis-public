@@ -64,7 +64,7 @@ jobs:
       - name: Build host core and installers
         run: node scripts/build-desktop-release.mjs win
 
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: windows-installers
           path: apps/desktop/release/*.exe
