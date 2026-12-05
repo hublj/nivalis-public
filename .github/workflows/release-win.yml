@@ -33,7 +33,7 @@ jobs:
 
       # Version comes from package.json "packageManager" — specifying it here
       # as well makes the action refuse to run (ERR_PNPM_BAD_PM_VERSION).
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
 
       - uses: actions/setup-node@v4
         with:
